@@ -16,9 +16,9 @@ Requires a terminal with ANSI escape code support (256 colors recommended). Does
 
 ## Tab overview
 
-Navigate tabs with **Tab** / **Shift+Tab** or the mouse.
+Navigate tabs with **Tab** / **Shift+Tab** or the mouse. There are six tabs.
 
-### Tab 0 — Number Converter
+### Tab 0 — Converter
 
 Real-time base conversion. Type a value in any field; the other two update instantly.
 
@@ -38,14 +38,12 @@ The main CPU visualization. From top to bottom:
 
 **Pipeline strip** — a horizontal row of five labeled boxes (IF · ID · EX · MEM · WB), each showing the instruction currently in that stage. Color coding:
 
-| Color | Meaning |
-|-------|---------|
-| Green | Normal advance |
-| Yellow | Stall / bubble |
-| Red | Flushed (branch/jump) |
-| Cyan | Forwarding path active |
-
-Inline badges appear to the right of each stage box: `[STALL]`, `[FWD→EX]`, `[FWD←MEM]`, `[FLUSH]`.
+| Color  | Meaning                |
+|--------|--------------------------|
+| Green  | Normal advance            |
+| Yellow | Stall / bubble             |
+| Red    | Flushed (branch/jump)      |
+| Cyan   | Forwarding path active      |
 
 **Hazard & forwarding panel** — text breakdown of which hazard conditions fired this cycle, which forwarding paths are active, and which registers are involved.
 
@@ -53,33 +51,25 @@ Inline badges appear to the right of each stage box: `[STALL]`, `[FWD→EX]`, `[
 
 **Execution trace** — last 8 committed instructions in order (WB stage sourced), scrollable.
 
-**Telemetry panel** — live gauges:
+**Telemetry panel** — live gauges for cycle count, stalls, forwards, flushes, and current CPI.
 
-| Gauge | Display |
-|-------|---------|
-| Cycles | Running cycle count |
-| Stalls | Stall bubbles inserted |
-| Forwards | Forwarding operations |
-| Flushes | Stages flushed |
-| CPI | Current cycles-per-instruction |
+**Execution controls** — these are clickable/focusable widgets, not global keyboard shortcuts (navigate to them with **Tab**, then press **Enter** or click):
 
-**Execution controls:**
+| Control          | Action                                       |
+|--------------------|-------------------------------------------------|
+| **Step** button     | Advance one cycle                                |
+| **Run/Pause** toggle| Start or stop auto-run                            |
+| **Run→Halt** button | Auto-run until `StepResult::Halt`                 |
+| **Reset** button    | Reset CPU state and telemetry (program preserved) |
+| Speed slider        | 10 ms/cycle (fastest) to 1000 ms/cycle (slowest)  |
 
-| Key | Action |
-|-----|--------|
-| `Space` | Single step |
-| `R` | Toggle auto-run |
-| `H` | Run to halt |
-| `X` | Reset CPU |
-| `+` / `-` | Increase / decrease run speed |
-
-Speed slider range: 10 ms/cycle (fastest) to 1000 ms/cycle (slowest). The pipeline flow canvas animates only while auto-run is active.
+The one dedicated keyboard shortcut on this tab is **F10**, which single-steps the CPU regardless of which widget has focus. **PageUp** / **PageDown** / **Home** scroll the memory panel (Home jumps to the row containing the current PC). The pipeline flow canvas animates only while auto-run is active.
 
 ---
 
 ### Tab 2 — CPU Config
 
-Switch the active CPU backend without restarting. Options:
+Switch the active CPU backend without restarting:
 
 - **Single-cycle** — one instruction per clock, no pipeline registers
 - **Pipelined** — full 5-stage pipeline with hazard handling
@@ -100,17 +90,21 @@ AC620004
 08000006
 ```
 
-Press **Load** to transfer the program to the CPU. The memory panel in Tab 1 updates immediately. The CPU is reset to PC = 0 before the new program runs.
-
-To decode a single instruction without loading a full program, switch to Tab 0 and enter the word in the hex field — the instruction decode panel in Tab 1 updates whenever the hex value changes.
+Click **Load** to transfer the program to the CPU. The memory panel in Tab 1 updates immediately. The CPU is reset to PC = 0 before the new program runs.
 
 ---
 
-### Tab 4 — Signal Monitor
+### Tab 4 — Core Pulse
 
-An oscilloscope-style animation that shows signal activity while the CPU runs. Waveforms pulse with each clock cycle during auto-run. The panel is read-only and primarily decorative / motivational — it gives a sense of live activity without requiring a real hardware interface.
+An oscilloscope-style animation — layered sine waves sweep across a graticule grid, phase-shifting to look like a live scope trace — plus a per-stage IF/ID/EX/MEM/WB instruction and control-signal breakdown panel. The waveform animates continuously; it intensifies while auto-run is active. Mouse movement inside this panel is tracked for an interactive cursor readout.
 
-The startup splash animation plays here before the CPU is first stepped.
+The startup splash animation (same visual style) plays before the CPU is first stepped.
+
+---
+
+### Tab 5 — Utility
+
+A placeholder tab reserved for future developer tooling (profiling data viewers, network simulation interfaces, etc.). Currently displays a "Feature development pending" message — no functionality yet. See [Roadmap](Roadmap).
 
 ---
 
@@ -118,4 +112,4 @@ The startup splash animation plays here before the CPU is first stepped.
 
 - **Emoji in layout-critical positions** cause border misalignment in some terminals. FTXUI's `IsFullWidth()` table does not classify most emoji as double-width, so they consume one column visually but the layout engine allocates two. The UI avoids emoji in tab bars and headers for this reason.
 
-- **Tab focus routing** — FTXUI's `Container::Tab` wraps focus index modulo the child count. An earlier bug caused tabs 4–5 to alias onto tabs 0–1's interactive components. This was fixed by ensuring the container child count exactly matches `tab_labels.size()` at construction. A regression guard is planned (see [Roadmap](Roadmap)).
+- **Tab focus routing** — FTXUI's `Container::Tab` wraps focus index modulo the child count. An earlier bug caused tabs 4–5 to alias onto tabs 0–1's interactive components. This was fixed by ensuring the container child count exactly matches `tab_labels.size()` (six entries) at construction. A regression guard is planned — see [Roadmap](Roadmap).
