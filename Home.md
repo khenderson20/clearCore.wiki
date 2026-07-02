@@ -25,7 +25,7 @@ The project ships two primary interfaces over identical core logic: a lightweigh
 |--------------------------------------------------|-----------------------------------------------------------|
 | [Getting Started](Getting-Started)               | Build instructions, dependencies, first run               |
 | [Architecture](Architecture)                     | Module layout, `IProcessor` interface, design pillars     |
-| [MIPS CPU Simulator](MIPS-CPU-Simulator)          | Pipeline stages, hazard detection, forwarding, ISA subset |
+| [MIPS CPU Simulator](MIPS-CPU-Emulator)          | Pipeline stages, hazard detection, forwarding, ISA subset |
 | [Terminal UI](Terminal-UI)                       | FTXUI interface — tabs, controls, visualizations          |
 | [Qt6 GUI](Qt6-GUI)                               | Desktop interface — views, signal flow, thread safety     |
 | [Roadmap](Roadmap)                               | Stage-by-stage feature status and upcoming work            |

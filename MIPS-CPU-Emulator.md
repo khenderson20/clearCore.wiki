@@ -1,5 +1,7 @@
 # MIPS CPU Simulator
 
+> This page is still linked from the sidebar as "MIPS CPU Emulator" — the slug is unchanged to avoid breaking existing links, but the project consistently uses **simulator**, not emulator: clearCore models the H&H/P&H textbook datapaths cycle-by-cycle rather than aiming for binary compatibility with real MIPS silicon.
+
 clearCore simulates a subset of the 32-bit MIPS ISA. Two CPU implementations coexist behind the `IProcessor` interface: a simple single-cycle datapath and a full 5-stage pipeline.
 
 ---
